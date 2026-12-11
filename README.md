@@ -201,6 +201,7 @@ cannot express them, so pasting one reports "Paste failed".
 ## Development
 
 ```sh
+npm i -g corepack@0.36.0       # Node 25+ no longer bundles corepack
 corepack enable                # yarn 4
 yarn install
 yarn dev                       # vite dev server on :5173, proxies to localhost:4040

@@ -19,9 +19,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
+      # Node 25+ no longer ships corepack; see AGENTS.md "Conventions".
       - name: enable corepack
-        run: corepack enable
+        run: |
+          npm i -g corepack@0.36.0
+          corepack enable
       - name: install
         run: yarn install --immutable
       - name: type-check
@@ -41,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -49,6 +52,7 @@ jobs:
       # compile — and vet cannot run — until the UI has been built.
       - name: build the UI
         run: |
+          npm i -g corepack@0.36.0
           corepack enable
           yarn install --immutable
           yarn build
@@ -115,12 +119,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: '26'
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: install
         run: |
+          npm i -g corepack@0.36.0
           corepack enable
           yarn install --immutable
       # Install scripts are off (.yarnrc.yml), so the browser is not part of

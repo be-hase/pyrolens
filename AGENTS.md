@@ -348,12 +348,15 @@ Report honestly what you ran and what you did not.
 
 ## Conventions
 
-- Node 24 and Go 1.26, both pinned by mise (go.mod states the minimum);
+- Node 26 and Go 1.26, both pinned by mise (go.mod states the minimum);
   yarn 4 via corepack. **Node 25
-  dropped corepack from the distribution**, so a bump past 24 has to install
-  it first (`npm i -g corepack`) wherever `corepack enable` runs — CI, the
-  Dockerfile and release.yml's `build-ui` job. CI fails loudly if this is
-  missed.
+  dropped corepack from the distribution**, so it is installed first
+  (`npm i -g corepack@<version>`) wherever `corepack enable` runs — CI, the
+  Dockerfile and release.yml's `build-ui` job. The version is pinned rather
+  than `latest` so a freshly published release is not pulled in unvetted;
+  keep the copies in step when bumping it. Do not enable corepack without
+  that line: the GitHub runner has another corepack on its PATH, so CI
+  passes while the Docker build fails.
 - TypeScript is strict with `erasableSyntaxOnly`, so **`enum` does not
   compile** — use `const X = {…} as const` with a matching type alias.
 - Prettier and eslint are CI gates (single quotes, semicolons, trailing
