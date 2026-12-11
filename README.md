@@ -236,6 +236,20 @@ gh attestation verify oci://ghcr.io/be-hase/pyrolens:<tag> --owner be-hase
 gh attestation verify pyrolens_<version>_linux_amd64.tar.gz --owner be-hase
 ```
 
+Releases from v0.1.7 on are
+[immutable](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases):
+once published, their assets cannot be replaced and their tag cannot be
+moved or deleted, so a fix always ships as a new version. GitHub also
+attests each such release itself, which `gh` can check against a downloaded
+archive:
+
+```sh
+gh release verify-asset v<version> pyrolens_<version>_linux_amd64.tar.gz -R be-hase/pyrolens
+```
+
+The image tags on ghcr.io are not covered by this — pin the image by digest
+if you need the same guarantee there.
+
 ## License
 
 Pyrolens is licensed **Apache-2.0** (see `LICENSE`). Bundled third-party
